@@ -1,47 +1,28 @@
-# DocSpace – Architecture
+# DocSpace – AI-Assisted Development Workflow
 
 ## Overview
-DocSpace is a lightweight collaborative document editor built with Laravel. It allows authenticated users to create, edit, save, and share documents with other users.
 
-## Technology Stack
-- Backend: PHP, Laravel 8
-- Frontend: Blade templates, Bootstrap 5
-- Rich Text Editor: Tiptap
-- Database: MySQL
-- Authentication: Laravel UI authentication
+AI assistance was used during development to support implementation planning, troubleshooting, and code refinement.
 
-## Application Structure
+## Areas Where AI Assistance Was Used
 
-### Users
-Users authenticate before accessing the application. Each user can own documents and access documents shared with them.
+- Breaking down assignment requirements into manageable development tasks.
+- Planning Laravel models, database relationships, and application routes.
+- Developing document CRUD functionality.
+- Integrating the Tiptap rich text editor.
+- Implementing document-sharing functionality and view/edit permissions.
+- Creating demo users and sample document data through database seeding.
+- Troubleshooting frontend build and integration issues.
+- Reviewing setup instructions and project documentation.
 
-### Documents
-The `documents` table stores:
-- Owner (`user_id`)
-- Document title
-- Document content
-- Created and updated timestamps
+## Development Approach
 
-Document content is stored as Tiptap JSON.
+AI-generated suggestions were reviewed and adapted to the existing application structure.
 
-### Document Sharing
-The `document_shares` table manages document access:
-- `document_id`
-- `user_id`
-- `permission` (view or edit)
+Implementation and testing were performed locally. Application behavior, database operations, and authorization logic were checked during development.
 
-Document owners can share documents and manage permissions.
+## Human Review
 
-## Authorization and Security
-- Authentication is required for application routes.
-- Only document owners can manage sharing.
-- Shared users can access documents shared with them.
-- View-only users cannot save changes.
-- Edit permissions are validated on the server side, not only in the interface.
+The developer remained responsible for architectural decisions, implementation, code review, and final validation.
 
-## Document Editing Workflow
-1. User creates or opens a document.
-2. Tiptap loads the document content.
-3. Changes are synchronized to the form.
-4. Laravel validates and saves the document.
-5. The saved content can be reopened for further editing.
+AI was used as a development assistant rather than as a replacement for engineering judgment.

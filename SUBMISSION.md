@@ -1,43 +1,121 @@
 # DocSpace – Assignment Submission
 
-## Project
-DocSpace – Lightweight Collaborative Document Editor
+## 1. Project Overview
 
-## Source Code
-GitHub Repository: [INSERT YOUR GITHUB REPOSITORY URL]
+DocSpace is a lightweight collaborative document editor built with Laravel, Bootstrap, MySQL, and Tiptap.
 
-## Technology Stack
-- Laravel 8
-- PHP
-- MySQL
-- Bootstrap 5
-- Blade
-- Tiptap
+## 2. Project Links
 
-## Implemented Features
+- **GitHub Repository:** [INSERT GITHUB URL]
+- **Google Drive Folder:** [INSERT GOOGLE DRIVE FOLDER URL]
+- **Live Application:** [INSERT DEPLOYED APPLICATION URL]
+- **Walkthrough Video:** [INSERT VIDEO URL, IF AVAILABLE]
+
+## 3. Demo Accounts
+
+Two preconfigured demo accounts are available.
+
+### Document Owner
+
+- Email: `owner@docspace.test`
+- Password: `Demo@12345`
+
+### Collaborator
+
+- Email: `collaborator@docspace.test`
+- Password: `Demo@12345`
+
+A sample document named **Welcome to DocSpace** is already created and shared with the collaborator with edit permission.
+
+Reviewers can use these accounts to test document ownership, sharing, and editing permissions.
+
+## 4. Implemented Features
+
 - User registration and authentication
-- Create documents
-- Edit and save documents
-- Rich text formatting
-- Bold, italic, underline
-- Headings and lists
+- Create, edit, save, and reopen documents
+- Rich text editing using Tiptap
+- Bold, italic, underline, headings, and lists
 - Document ownership
-- Share documents with other users
-- View and edit sharing permissions
+- Share documents with other registered users
+- View-only and edit permissions
 - Separate My Documents and Shared with Me sections
-- Server-side access control
+- Server-side permission validation
+- Demo data seeder for reviewer accounts and sample document
 
-## Documentation
-- README.md – Setup and installation instructions
-- ARCHITECTURE.md – Application architecture
-- AI_WORKFLOW.md – AI-assisted development workflow
+## 5. Working and Incomplete Features
 
-## Demo
-Live Application: [INSERT LIVE URL IF AVAILABLE]
+### Working
 
-Walkthrough Video: [INSERT VIDEO URL IF AVAILABLE]
+- Authentication
+- Document creation and editing
+- Document persistence
+- Rich text formatting
+- Document sharing
+- View and edit access permissions
+- Server-side authorization
+- Demo account and sample document seeding
 
-## Notes
-The submitted repository contains the project source code and supporting documentation.
+### Incomplete / Not Implemented
 
-Thank you for reviewing my submission.
+- TXT, Markdown, and DOCX document import
+- Automated test coverage
+- Real-time collaborative editing
+- Document version history
+- Comments and document export
+
+### What I Would Build Next (Additional 2–4 Hours)
+
+1. Implement TXT and Markdown document import.
+2. Add DOCX text extraction and import.
+3. Write automated tests for document ownership, sharing, and permissions.
+4. Improve file upload validation and error handling.
+
+## 6. Local Setup Instructions
+
+Requirements:
+- PHP
+- Composer
+- MySQL
+- Node.js and npm
+
+Clone and install:
+
+```bash
+git clone [GITHUB_REPOSITORY_URL]
+cd docspace
+
+composer install
+copy .env.example .env
+php artisan key:generate
+```
+
+Create a MySQL database named `docspace` and configure the database credentials in `.env`.
+
+Run migrations and seed demo data:
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+Install frontend dependencies:
+
+```bash
+npm install
+npm run dev
+```
+
+Start the application:
+
+```bash
+php artisan serve
+```
+
+Open http://127.0.0.1:8000
+
+## 7. Architecture and AI Workflow
+
+- `ARCHITECTURE.md`
+- `AI_WORKFLOW.md`
+
+Thank you for taking the time to review DocSpace.

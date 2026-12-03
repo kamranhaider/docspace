@@ -1,63 +1,69 @@
-
 # DocSpace
 
-A lightweight collaborative document editor inspired by Google Docs, built with Laravel, Bootstrap, and Tiptap.
+A lightweight collaborative document editor built with Laravel, Bootstrap, MySQL, and Tiptap.
 
 ## Features
 
 - User registration and authentication
-- Create, edit, and save documents
-- Rich-text editing with Tiptap
-- Bold, italic, and underline formatting
-- Headings and paragraph formatting
-- Bullet and numbered lists
-- Share documents with registered users
-- Document access permissions:
-  - Viewer: Read-only access
-  - Editor: Can edit and save documents
-- Dashboard for owned and shared documents
+- Create, edit, save, and reopen documents
+- Rich text editing with bold, italic, underline, headings, and lists
+- Document ownership
+- Share documents with other registered users
+- View-only and edit permissions
+- Separate My Documents and Shared with Me sections
+- Server-side permission validation
 
 ## Technology Stack
 
-- Backend: PHP / Laravel 8
-- Frontend: Blade, Bootstrap 5, JavaScript
-- Rich Text Editor: Tiptap
-- Database: MySQL
-- Build Tool: Laravel Mix / Webpack
-- Authentication: Laravel UI
-
-## Requirements
-
-- PHP 8.0 or compatible version for Laravel 8
-- Composer
-- Node.js and npm
+- PHP / Laravel 8
 - MySQL
-- Git
+- Blade
+- Bootstrap 5
+- Tiptap
+- Laravel UI Authentication
 
-## Installation
+## Demo Accounts
 
-### 1. Clone the repository
+Two demo accounts are provided for reviewing the document-sharing functionality.
+
+| Role | Email | Password |
+|---|---|---|
+| Document Owner | owner@docspace.test | Demo@12345 |
+| Collaborator | collaborator@docspace.test | Demo@12345 |
+
+A sample document named **Welcome to DocSpace** is created for the owner and shared with the collaborator with edit permission.
+
+### Suggested Review Workflow
+
+1. Log in using the Document Owner account.
+2. Open the sample document.
+3. Visit the sharing page to review collaborator access.
+4. Log out and log in using the Collaborator account.
+5. Open the shared document and test editing.
+6. Save changes and verify persistence.
+
+## Local Installation
+
+### Requirements
+- PHP
+- Composer
+- MySQL
+- Node.js and npm
+
+### Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/docspace.git
+git clone [GITHUB_REPOSITORY_URL]
 cd docspace
-```
 
-### 2. Install PHP dependencies
-
-```bash
 composer install
-```
 
-### 3. Environment configuration
-
-Copy the example environment file:
-
-```bash
 copy .env.example .env
+
+php artisan key:generate
 ```
 
-Configure your database credentials in `.env`:
+Create a MySQL database named `docspace` and configure `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -68,64 +74,36 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-### 4. Generate application key
-
-```bash
-php artisan key:generate
-```
-
-### 5. Create database and run migrations
-
-Create a MySQL database named `docspace`, then run:
+Run database migrations and seed demo data:
 
 ```bash
 php artisan migrate
+php artisan db:seed
 ```
 
-### 6. Install frontend dependencies
+Install frontend dependencies:
 
 ```bash
 npm install
 npm run dev
 ```
 
-### 7. Start the development server
+Start the application:
 
 ```bash
 php artisan serve
 ```
 
-Open:
+Visit http://127.0.0.1:8000
 
-http://127.0.0.1:8000
+## Documentation
 
-## Document Sharing
+- `ARCHITECTURE.md` – Application architecture and database design
+- `AI_WORKFLOW.md` – AI-assisted development workflow
+- `SUBMISSION.md` – Assignment submission details
 
-Users can share documents with other registered users by email.
+## Current Limitations
 
-Two permission levels are supported:
-
-- Viewer: Can open and read documents.
-- Editor: Can modify and save documents.
-
-Document owners retain full control over sharing permissions.
-
-## Project Structure
-
-- `app/Models` - Eloquent models
-- `app/Http/Controllers` - Application controllers
-- `resources/views` - Blade templates
-- `resources/js` - JavaScript and Tiptap initialization
-- `database/migrations` - Database schema
-- `routes/web.php` - Application routes
-
-## Security
-
-- Authentication-protected application routes
-- Owner-based document sharing management
-- Server-side document permission checks
-- Environment credentials excluded from version control
-
-## Author
-
-Developed as a Full Stack Product Engineer assignment.
+- TXT, Markdown, and DOCX import is not implemented.
+- Automated test coverage is not yet implemented.
+- Real-time collaboration, comments, version history, and export are not implemented.
